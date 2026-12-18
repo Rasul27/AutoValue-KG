@@ -1,0 +1,20 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AutoValue KG</title>
+<style>body{background:#101820;color:#edf5ff;font:16px/1.5 Segoe UI,sans-serif;margin:4% auto;width:min(94%,1050px)}b,a,h1 span{color:#77efbc}section{background:#1a2733;padding:22px;border-radius:18px;margin:16px 0;overflow:auto}select,input,button{padding:12px;background:#304254;color:white;border:0;border-radius:8px;margin:4px;max-width:95%}button{background:#77efbc;color:#102332;font-weight:bold;cursor:pointer}table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #344456}i{display:inline-block;background:#77efbc;height:12px;border-radius:4px}small{color:#aec4db}h2{margin:0 0 12px}
+body{background:radial-gradient(ellipse at top right,#15434a,transparent 42%),#09131e;padding:12px;box-sizing:border-box}
+section{border:1px solid #294255;background:#122333}
+h1{letter-spacing:-2px;font-size:42px;margin:0}
+td,th{font-size:14px}tr:hover{background:#21384a}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.grid section{margin:0}i{height:10px}button:hover{background:white}
+@media(max-width:760px){.grid{grid-template-columns:1fr}body{font-size:13px}section{padding:12px}h2{font-size:17px}}
+</style>
+<h1>AutoValue <span>KG</span></h1><small>КЫРГЫЗСТАН　 /　 ЦЕНЫ В ОБЪЯВЛЕНИЯХ LALAFO　 /　 KGS</small>
+<section><form><select name=car onchange="this.form.year.disabled=true;this.form.submit()"><option value="">Все автомобили</option>{% for c in cars %}<option {{'selected' if c==car}}>{{c}}</option>{% endfor %}</select>
+Год <input name=year type=number value="{{year}}" min=1980 max=2025><button>Оценить</button> <a href="/">Сбросить</a></form>
+<p>{{rows|length}} объявлений · Медиана <b>{{'{:,}'.format(median)}} сом</b></p>
+{% if car %}{% if price %}<h2>Random Forest ≈ {{'{:,}'.format(price)}} сом</h2><small>Для расчёта берём медианный объём двигателя модели, если он известен. Оценка экспериментальная.</small>{% else %}Выберите год в диапазоне выборки.{% endif %}
+<p>Годы выпуска в выборке · {{rows|map(attribute='year')|min}}–{{rows|map(attribute='year')|max}}. {% if rows|length < 5 %}Слишком мало данных для уверенного прогноза.{% endif %}</p>{% endif %}</section>
+<div class=grid><section><h2>Медиана по году выпуска</h2>{% for y,v in bars.items() %}<div>{{y}}–{{y+4}}　<i style="width:{{45*v/top}}%"></i>　{{'{:,}'.format(v)}}</div>{% endfor %}</section>
+<section><h2>Города · вся выборка</h2>{% for r in cities %}<p>{{r.city}}　<b>{{r.n}}</b><br><i style="background:#74baff;width:{{r.n*100/cities[0].n}}%"></i></p>{% endfor %}<small>Четыре города с наибольшим числом объявлений. Выборка смещена в сторону Бишкека.</small></section></div>
+<section><h2>Проверка моделей · 33 тестовых объявления</h2><table><tr><th>Метод<th>MAE, сом<th>RMSE, сом<th>R²{% for s in scores %}<tr>{% for v in s %}<td>{{v}}{% endfor %}{% endfor %}</table><p>MAE показывает среднюю абсолютную ошибку. RMSE сильнее учитывает крупные промахи. Для R² лучше значение ближе к 1.</p></section>
+<section style="max-height:520px"><h2>Сравнение объявлений</h2><table><tr><th>Авто<th>Год<th>Город<th>Сом<th>Характеристики{% for r in rows %}<tr><td>{{r.car}}<td>{{r.year}}<td>{{r.city}}<td>{{r.price}}<td>{{r.spec}}{% endfor %}</table></section><small>Nurbaev Rasulbek &amp; Gairatbekov Kasymbek · COMCEH-23 · 2026</small></html>
